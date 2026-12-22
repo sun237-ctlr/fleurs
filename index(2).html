@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>Des fleurs pour toi</title>
+<meta name="claude:search" content="Un bouquet numérique animé, lys, roses et papillon bleu, à offrir par lien ou QR code. La personne regarde les fleurs se former à partir de particules et peut rejouer l'animation.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<style>
+/* une colonne centrée : titre, bouquet, bouton */
+:root{--bg:#000;--fg:#f6dfe6;--accent:#e8a0b8;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:"Cormorant Garamond",Georgia,serif}
+main{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font-size:2.4rem;font-style:italic;font-weight:500;text-align:center}
+video{width:100%;max-width:min(520px,60vh);aspect-ratio:720/880;background:var(--bg)}
+button{font:italic 1.2rem "Cormorant Garamond",Georgia,serif;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:999px;padding:6px 22px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+</style>
+<main>
+  <h1>Des fleurs pour toi</h1>
+  <video id="v" poster="poster.jpg" src="bouquet.mp4" autoplay muted playsinline preload="auto" aria-label="Un bouquet de lys et de roses qui se forme, puis un papillon bleu"></video>
+  <button id="b" type="button">Revoir les fleurs</button>
+</main>
+<script>
+const v=document.getElementById('v'),b=document.getElementById('b');
+b.onclick=()=>{v.currentTime=0;v.play().catch(()=>{})};
+v.play().catch(()=>{v.poster='poster.jpg';b.textContent='Voir les fleurs'});
+</script>
+</body>
+</html>
